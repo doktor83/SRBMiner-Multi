@@ -18,7 +18,8 @@
    
 ***PERIODIC MINING***
 -------------------------------------------------------------------------------
-[Mine second algorithm when no job is available for Epic Cash]
+**NEB TESS with PearlHash:**
+*--algorithm-gpu neb_tess --algorithm-gpu pearlhash --pool NEB_POOL --pool PEARL_POOL --wallet NEB_WALLET --wallet PEARL_WALLET*
 
 **Epic Cash + Monero [CPU] :**
 *--algorithm-cpu randomepic --pool epic-pool-here --wallet epic-wallet-here --algorithm-cpu randomx --pool monero-pool-here --wallet monero-wallet-here*
