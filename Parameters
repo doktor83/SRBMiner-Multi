@@ -102,7 +102,7 @@ Gpu OC parameters
 --a0-oc-script filename         (run script when algorithm 0 becomes active - set OC)
 --a1-oc-script filename         (run script when algorithm 1 becomes active - set OC)
 --oc-coffset-delayed            (apply cclock and coffset delayed [NVIDIA only])
---oc-delay value                (delay in seconds after A0 or A1 OC was applied. Def. is 3, max is 120)
+--oc-delay value                (delay in seconds after applying A0 or A1 OC, default 0, max 120)
 
 
 Pool parameters
@@ -181,8 +181,11 @@ A0/A1 profiles and per-GPU values:
 
 - A0 is the normal startup OC profile for every algorithm. The unsuffixed options and their 0 aliases are equivalent:
   --gpu-mclock 875 means the same as --gpu-mclock0 875. The same rule applies to cclock, coffset, vddc-offset, moffset, plimit and fan.
-- Use the 1 suffix for the second algorithm's profile in EpicCash switching mode, for example --gpu-mclock1 and --gpu-plimit1.
-  This mode requires progpow_epic or randomepic as algorithm 0 and a second algorithm configured.
+- Use the 1 suffix for the second algorithm's profile in job mode 3, for example --gpu-mclock1 and --gpu-plimit1.
+  This mode requires progpow_epic, randomepic, neb_kepler or neb_tess as A0 and a second algorithm configured.
+  neb_kepler and neb_tess mine their selected NEB model. For example, --algorithm-gpu "neb_tess;neb_kepler" uses
+  the A0 profile for TESS and A1 for Kepler. Supply two pools and wallets in the same order with semicolons.
+  A1 is a fallback. Choose an A1 whose workspace fits alongside A0's buffers on each GPU the two slots share.
   Ordinary simultaneous dual mining uses A0. Changing profiles does not perform a full factory OC reset.
 - One value applies to all selected GPUs. For different values, select the devices with --gpu-id and provide a
   comma-separated list in that exact order, with one entry per GPU. IDs come from --list-devices.
@@ -240,7 +243,7 @@ Other OC controls:
 --a0-oc-script / --a1-oc-script run a script when the corresponding profile is applied, after the built-in OC requests.
 They can be used with either vendor. The miner's factory reset does not undo arbitrary changes made by a script.
 
---oc-delay adds a pause after applying a profile: default 3 seconds, maximum 120, and 0 disables the pause.
+--oc-delay adds a pause after applying a profile. The default is 0 seconds. Set 1 to 120 seconds to enable the pause.
 --oc-coffset-delayed is NVIDIA only: it defers A0 cclock/coffset application until GPU work has started.
 It also defers A0 voltage offsets until that core OC stage.
 --gpu-disable-oc turns off these A0/A1 OC actions as well as the manual controls and power tuner.
