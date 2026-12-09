@@ -182,9 +182,7 @@ A0/A1 profiles and per-GPU values:
 - A0 is the normal startup OC profile for every algorithm. The unsuffixed options and their 0 aliases are equivalent:
   --gpu-mclock 875 means the same as --gpu-mclock0 875. The same rule applies to cclock, coffset, vddc-offset, moffset, plimit and fan.
 - Use the 1 suffix for the second algorithm's profile in job mode 3, for example --gpu-mclock1 and --gpu-plimit1.
-  This mode requires progpow_epic, randomepic, neb_kepler or neb_tess as A0 and a second algorithm configured.
-  neb_kepler and neb_tess mine their selected NEB model. For example, --algorithm-gpu "neb_tess;neb_kepler" uses
-  the A0 profile for TESS and A1 for Kepler. Supply two pools and wallets in the same order with semicolons.
+  This mode requires progpow_epic or randomepic as A0 and a second algorithm configured.
   A1 is a fallback. Choose an A1 whose workspace fits alongside A0's buffers on each GPU the two slots share.
   Ordinary simultaneous dual mining uses A0. Changing profiles does not perform a full factory OC reset.
 - One value applies to all selected GPUs. For different values, select the devices with --gpu-id and provide a
