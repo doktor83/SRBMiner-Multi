@@ -39,11 +39,9 @@ Cryptocurrency miner supporting AMD, NVIDIA and Intel GPUs, as well as CPU minin
 [0.85%]   [ C  -  -  - ]   mike
 [0.85%]   [ C  -  -  - ]   minotaurx
 [1.50%]   [ -  A  N  - ]   neb
-[1.50%]   [ -  A  N  - ]   neb_kepler
-[1.50%]   [ -  A  N  - ]   neb_tess
 [2.00%]   [ -  A  N  - ]   noid
 [0.85%]   [ -  A  N  I ]   oggpow
-[0.85%]   [ C  -  -  - ]   panthera
+[0.00%]   [ C  -  -  - ]   panthera
 [2.00%]   [ -  A  N  - ]   pearlhash
 [0.85%]   [ -  A  N  I ]   phihash
 [0.85%]   [ -  A  N  I ]   progpow_epic
@@ -67,7 +65,6 @@ Cryptocurrency miner supporting AMD, NVIDIA and Intel GPUs, as well as CPU minin
 [1.00%]   [ C  -  -  - ]   rinhash
 [1.00%]   [ -  A  N  I ]   sha256d_csd
 [1.00%]   [ -  A  N  I ]   verthash
-[0.85%]   [ C  -  -  - ]   verushash
 [1.50%]   [ C  A  N  I ]   xelishashv3
 [3.00%]   [ -  A  N  I ]   xhash
 [0.85%]   [ C  A  N  - ]   yescrypt
