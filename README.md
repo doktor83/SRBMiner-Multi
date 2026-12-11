@@ -59,8 +59,10 @@ Cryptocurrency miner supporting AMD, NVIDIA and Intel GPUs, as well as CPU minin
 [0.85%]   [ C  -  -  - ]   randomsnap
 [0.85%]   [ C  -  -  - ]   randomvirel
 [0.85%]   [ C  -  -  - ]   randomx
+[0.85%]   [ C  -  -  - ]   randomx2
 [1.00%]   [ C  -  -  - ]   randomy
 [0.85%]   [ C  -  -  - ]   randomyada
+[0.85%]   [ C  -  -  - ]   randomzecnero
 [0.85%]   [ C  -  -  - ]   randomzqvx
 [1.00%]   [ C  -  -  - ]   rinhash
 [1.00%]   [ -  A  N  I ]   sha256d_csd
