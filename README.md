@@ -25,6 +25,7 @@ Cryptocurrency miner supporting AMD, NVIDIA and Intel GPUs, as well as CPU minin
 [0.85%]   [ C  A  N  I ]   cryptonight_gpu
 [0.85%]   [ C  A  N  - ]   cryptonight_turtle
 [0.85%]   [ C  A  -  - ]   curvehash
+[0.85%]   [ -  A  N  I ]   emberpow
 [0.65%]   [ -  A  N  I ]   etchash
 [0.65%]   [ -  A  N  I ]   ethash
 [0.85%]   [ -  A  N  I ]   evrprogpow
