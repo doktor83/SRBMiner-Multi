@@ -27,7 +27,7 @@ Generic parameters:
 --give-up-limit value           (number of times to try connecting to a pool before switching to the next pool)
 --gpu-errors-alert value        (notify when number of result validation errors for any GPU reaches this value [def. is 0 - disabled])
 --gpu-sensors-disable           (disable reading of GPU sensors)
---hashrate-report-interval value(seconds between automatic hashrate reports, min. 10s)
+--hashrate-report-interval value(seconds between automatic hashrate reports, 10-600)
 --list-algorithms               (list available algorithms)
 --list-devices                  (list available gpu devices)
 --log-file filename             (enable logging to file)
@@ -70,6 +70,7 @@ Cpu parameters
 Gpu parameters
 
 --gpu-id value                  (gpu id/s from --list-devices, separate values with ',')
+--gpu-kernel value              (kernel number, default 1, separate values with ',')
 --gpu-intensity value           (gpu intensity, 0-31 or if > 31 it's treated as raw intensity, separate values with ',')
 --gpu-off-temperature value     (gpu turn off temperature, separate values with ',')
 --gpu-table-slow-build          (builds DAG/Datatable slower - might help if GPU's are crashing on DAG/Datatable creation)
@@ -82,22 +83,22 @@ Gpu OC parameters
 --gpu-disable-oc                (disable OC functionality)
 --gpu-power-tuner [ids]         (enable GPU power fine-tuning, separate values with ',' [NVIDIA; AMD RDNA])
 --gpu-power-tuner-reset [ids]   (delete saved power tuning for current OC; does not enable tuning [NVIDIA; AMD RDNA])
---gpu-power-tuner-value value(s)(apply SRB power values; one for all GPUs or comma-separated in --gpu-id order; 0 leaves a GPU unchanged [NVIDIA; AMD RDNA])
+--gpu-power-tuner-value value(s)(apply SRB power values; one for all GPUs or comma-separated in --gpu-id order; 0 skips [NVIDIA; AMD RDNA])
 --gpu-power-tuner-loss value(s) (allowed hashrate loss %, 1-25, default 3, separate values with ',' [NVIDIA; AMD RDNA])
---gpu-reset-oc                  (reset default OC values on startup and normal exit [NVIDIA; AMD RDNA])
+--gpu-reset-oc                  (reset default OC values on miner start and exit [NVIDIA; AMD RDNA])
+--gpu-vddc-offset0              (A0 - core voltage offset, -500..0 mV; 0 skips; separate values with ',' [NVIDIA, AMD RDNA])
+--gpu-vddc-offset1              (A1 - core voltage offset, -500..0 mV; 0 skips; separate values with ',' [NVIDIA, AMD RDNA])
 --gpu-cclock0                   (A0 - set fixed core clock (in MHZ), separate values with ',' [NVIDIA; AMD RDNA])
---gpu-mclock0                   (A0 - memory clock in MHz, separate values with ',' [NVIDIA; AMD RDNA])
+--gpu-mclock0                   (A0 - memory clock MHz, separate values with ',' [NVIDIA, AMD RDNA])
 --gpu-coffset0                  (A0 - set core clock offset (in MHZ), separate values with ',' [NVIDIA only])
---gpu-vddc-offset0              (A0 - core voltage offset, -500..0 mV; 0 skips; comma-separated per-GPU values [NVIDIA; AMD RDNA])
 --gpu-moffset0                  (A0 - set memory clock offset (in MHZ), separate values with ',' [NVIDIA only])
---gpu-plimit0                   (A0 - set power management limit (in W), separate values with ',' [NVIDIA; AMD RDNA])
+--gpu-plimit0                   (A0 - set power management limit (in W), separate values with ',' [NVIDIA, AMD RDNA])
 --gpu-fan0                      (A0 - set fan speed (in %), separate values with ',' [NVIDIA; AMD RDNA])
 --gpu-cclock1                   (A1 - set fixed core clock (in MHZ), separate values with ',' [NVIDIA; AMD RDNA])
---gpu-mclock1                   (A1 - memory clock in MHz, separate values with ',' [NVIDIA; AMD RDNA])
+--gpu-mclock1                   (A1 - memory clock MHz, separate values with ',' [NVIDIA, AMD RDNA])
 --gpu-coffset1                  (A1 - set core clock offset (in MHZ), separate values with ',' [NVIDIA only])
---gpu-vddc-offset1              (A1 - core voltage offset, -500..0 mV; 0 skips; comma-separated per-GPU values [NVIDIA; AMD RDNA])
 --gpu-moffset1                  (A1 - set memory clock offset (in MHZ), separate values with ',' [NVIDIA only])
---gpu-plimit1                   (A1 - set power management limit (in W), separate values with ',' [NVIDIA; AMD RDNA])
+--gpu-plimit1                   (A1 - set power management limit (in W), separate values with ',' [NVIDIA, AMD RDNA])
 --gpu-fan1                      (A1 - set fan speed (in %), separate values with ',' [NVIDIA; AMD RDNA])
 --a0-oc-script filename         (run script when algorithm 0 becomes active - set OC)
 --a1-oc-script filename         (run script when algorithm 1 becomes active - set OC)
@@ -129,12 +130,6 @@ Parameter aliases
 --password                      -p
 --pool                          -o
 --wallet                        -u
---gpu-cclock                    --gpu-cclock0
---gpu-mclock                    --gpu-mclock0
---gpu-coffset                   --gpu-coffset0
---gpu-moffset                   --gpu-moffset0
---gpu-plimit                    --gpu-plimit0
---gpu-fan                       --gpu-fan0
 
 
 : Separate algorithms with ; and values inside an algorithm with ,
