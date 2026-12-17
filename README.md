@@ -56,6 +56,7 @@ Cryptocurrency miner supporting AMD, NVIDIA and Intel GPUs, as well as CPU minin
 [0.85%]   [ C  -  -  - ]   randomjuno
 [0.85%]   [ C  -  -  - ]   randompcn
 [0.85%]   [ C  -  -  - ]   randomscash
+[0.85%]   [ C  -  -  - ]   randomscruple
 [0.85%]   [ C  -  -  - ]   randomsnap
 [0.85%]   [ C  -  -  - ]   randomvirel
 [0.85%]   [ C  -  -  - ]   randomx
