@@ -27,7 +27,7 @@ Generic parameters:
 --give-up-limit value           (number of times to try connecting to a pool before switching to the next pool)
 --gpu-errors-alert value        (notify when number of result validation errors for any GPU reaches this value [def. is 0 - disabled])
 --gpu-sensors-disable           (disable reading of GPU sensors)
---hashrate-report-interval value(seconds between automatic hashrate reports, 10-600)
+--hashrate-report-interval value(seconds between automatic hashrate reports, min. 10s)
 --list-algorithms               (list available algorithms)
 --list-devices                  (list available gpu devices)
 --log-file filename             (enable logging to file)
@@ -70,7 +70,6 @@ Cpu parameters
 Gpu parameters
 
 --gpu-id value                  (gpu id/s from --list-devices, separate values with ',')
---gpu-kernel value              (kernel number, default 1, separate values with ',')
 --gpu-intensity value           (gpu intensity, 0-31 or if > 31 it's treated as raw intensity, separate values with ',')
 --gpu-off-temperature value     (gpu turn off temperature, separate values with ',')
 --gpu-table-slow-build          (builds DAG/Datatable slower - might help if GPU's are crashing on DAG/Datatable creation)
@@ -83,22 +82,28 @@ Gpu OC parameters
 --gpu-disable-oc                (disable OC functionality)
 --gpu-power-tuner [ids]         (enable GPU power fine-tuning, separate values with ',' [NVIDIA; AMD RDNA])
 --gpu-power-tuner-reset [ids]   (delete saved power tuning for current OC; does not enable tuning [NVIDIA; AMD RDNA])
---gpu-power-tuner-value value(s)(apply SRB power values; one for all GPUs or comma-separated in --gpu-id order; 0 skips [NVIDIA; AMD RDNA])
+--gpu-power-tuner-value value(s)(apply SRB power values; one for all GPUs or comma-separated in --gpu-id order; 0 leaves a GPU unchanged [NVIDIA; AMD RDNA])
 --gpu-power-tuner-loss value(s) (allowed hashrate loss %, 1-25, default 3, separate values with ',' [NVIDIA; AMD RDNA])
---gpu-reset-oc                  (reset default OC values on miner start and exit [NVIDIA; AMD RDNA])
---gpu-vddc-offset0              (A0 - core voltage offset, -500..0 mV; 0 skips; separate values with ',' [NVIDIA, AMD RDNA])
---gpu-vddc-offset1              (A1 - core voltage offset, -500..0 mV; 0 skips; separate values with ',' [NVIDIA, AMD RDNA])
+--gpu-reset-oc                  (reset default OC values on startup and normal exit [NVIDIA; AMD RDNA])
 --gpu-cclock0                   (A0 - set fixed core clock (in MHZ), separate values with ',' [NVIDIA; AMD RDNA])
---gpu-mclock0                   (A0 - memory clock MHz, separate values with ',' [NVIDIA, AMD RDNA])
+--gpu-mclock0                   (A0 - memory clock in MHz, separate values with ',' [NVIDIA; AMD RDNA])
 --gpu-coffset0                  (A0 - set core clock offset (in MHZ), separate values with ',' [NVIDIA only])
+--gpu-vddc0                     (A0 - core voltage target in mV, requires a fixed core clock [NVIDIA])
+--gpu-xbar-ratio0               (A0 - fabric/core clock ratio, e.g. 0.6 [dual-rail NVIDIA])
+--gpu-xbar-min0                 (A0 - fabric voltage minimum in mV [dual-rail NVIDIA])
+--gpu-vddc-offset0              (A0 - core voltage offset, -500..0 mV; 0 skips; comma-separated per-GPU values [NVIDIA; AMD RDNA])
 --gpu-moffset0                  (A0 - set memory clock offset (in MHZ), separate values with ',' [NVIDIA only])
---gpu-plimit0                   (A0 - set power management limit (in W), separate values with ',' [NVIDIA, AMD RDNA])
+--gpu-plimit0                   (A0 - set power management limit (in W), separate values with ',' [NVIDIA; AMD RDNA])
 --gpu-fan0                      (A0 - set fan speed (in %), separate values with ',' [NVIDIA; AMD RDNA])
 --gpu-cclock1                   (A1 - set fixed core clock (in MHZ), separate values with ',' [NVIDIA; AMD RDNA])
---gpu-mclock1                   (A1 - memory clock MHz, separate values with ',' [NVIDIA, AMD RDNA])
+--gpu-mclock1                   (A1 - memory clock in MHz, separate values with ',' [NVIDIA; AMD RDNA])
 --gpu-coffset1                  (A1 - set core clock offset (in MHZ), separate values with ',' [NVIDIA only])
+--gpu-vddc1                     (A1 - core voltage target in mV, requires a fixed core clock [NVIDIA])
+--gpu-xbar-ratio1               (A1 - fabric/core clock ratio, e.g. 0.6 [dual-rail NVIDIA])
+--gpu-xbar-min1                 (A1 - fabric voltage minimum in mV [dual-rail NVIDIA])
+--gpu-vddc-offset1              (A1 - core voltage offset, -500..0 mV; 0 skips; comma-separated per-GPU values [NVIDIA; AMD RDNA])
 --gpu-moffset1                  (A1 - set memory clock offset (in MHZ), separate values with ',' [NVIDIA only])
---gpu-plimit1                   (A1 - set power management limit (in W), separate values with ',' [NVIDIA, AMD RDNA])
+--gpu-plimit1                   (A1 - set power management limit (in W), separate values with ',' [NVIDIA; AMD RDNA])
 --gpu-fan1                      (A1 - set fan speed (in %), separate values with ',' [NVIDIA; AMD RDNA])
 --a0-oc-script filename         (run script when algorithm 0 becomes active - set OC)
 --a1-oc-script filename         (run script when algorithm 1 becomes active - set OC)
@@ -130,6 +135,16 @@ Parameter aliases
 --password                      -p
 --pool                          -o
 --wallet                        -u
+--gpu-cclock                    --gpu-cclock0
+--gpu-mclock                    --gpu-mclock0
+--gpu-coffset                   --gpu-coffset0
+--gpu-vddc                      --gpu-vddc0
+--gpu-vddc-offset               --gpu-vddc-offset0
+--gpu-xbar-ratio                --gpu-xbar-ratio0
+--gpu-xbar-min                  --gpu-xbar-min0
+--gpu-moffset                   --gpu-moffset0
+--gpu-plimit                    --gpu-plimit0
+--gpu-fan                       --gpu-fan0
 
 
 : Separate algorithms with ; and values inside an algorithm with ,
@@ -161,12 +176,15 @@ Manual controls (the same vendor support applies to both A0 and A1):
 | --gpu-cclock      | Request fixed core clock, MHz    | Lock core clock, MHz (RDNA1-4)     |
 | --gpu-mclock      | Request fixed memory clock, MHz  | Lock memory clock, controller MHz  |
 | --gpu-coffset     | Signed core clock offset, MHz    | Unavailable                        |
+| --gpu-vddc        | Core voltage target, mV          | Unavailable                        |
+| --gpu-xbar-ratio  | Fabric/core ratio, dual rail     | Unavailable                        |
+| --gpu-xbar-min    | Fabric voltage minimum, mV       | Unavailable                        |
 | --gpu-vddc-offset | Negative core voltage offset, mV | Negative core voltage offset, mV   |
 | --gpu-moffset     | Signed memory clock offset, MHz  | Unavailable                        |
 | --gpu-plimit      | Absolute power limit, watts      | Absolute power limit, watts        |
 | --gpu-fan         | Fan speed, percent               | Fan speed, percent                 |
 
-NVIDIA --gpu-vddc-offset requires a locked core clock.
+NVIDIA --gpu-vddc and --gpu-vddc-offset require a locked core clock.
 
 Automatic power tuning, profile reset and loss limits support NVIDIA and Linux AMD RDNA GPUs.
 --gpu-power-tuner-value takes an SRB power value, not watts; see "Efficiency fine-tuner" below for these options.
@@ -175,7 +193,7 @@ Use --gpu-plimit to set a limit in watts on either supported vendor.
 A0/A1 profiles and per-GPU values:
 
 - A0 is the normal startup OC profile for every algorithm. The unsuffixed options and their 0 aliases are equivalent:
-  --gpu-mclock 875 means the same as --gpu-mclock0 875. The same rule applies to cclock, coffset, vddc-offset, moffset, plimit and fan.
+  --gpu-mclock 875 means the same as --gpu-mclock0 875. The same rule applies to cclock, coffset, vddc, vddc-offset, xbar-ratio, xbar-min, moffset, plimit and fan.
 - Use the 1 suffix for the second algorithm's profile in job mode 3, for example --gpu-mclock1 and --gpu-plimit1.
   This mode requires progpow_epic or randomepic as A0 and a second algorithm configured.
   A1 is a fallback. Choose an A1 whose workspace fits alongside A0's buffers on each GPU the two slots share.
@@ -238,8 +256,31 @@ They can be used with either vendor. The miner's factory reset does not undo arb
 
 --oc-delay adds a pause after applying a profile. The default is 0 seconds. Set 1 to 120 seconds to enable the pause.
 --oc-coffset-delayed is NVIDIA only: it defers A0 cclock/coffset application until GPU work has started.
-It also defers A0 voltage offsets until that core OC stage.
+It also defers A0 voltage and XBAR settings until that core OC stage.
 --gpu-disable-oc turns off these A0/A1 OC actions as well as the manual controls and power tuner.
+
+Manual voltage targets and XBAR (NVIDIA on Linux and Windows)
+
+--gpu-vddc sets a core voltage target in whole mV. SRB uses the GPU's voltage/frequency curve for the fixed core
+clock and current core offset. The target must be within the reported curve and at or below the voltage for that
+lock. The driver can round to a supported step. Under load, other clock domains and hardware limits can keep the
+measured voltage above the target. Use either --gpu-vddc or --gpu-vddc-offset for a given GPU and OC profile.
+
+--gpu-xbar-ratio sets the fabric/core clock ratio as a decimal fraction up to 1. For example, 0.6 requests
+a fabric clock around 60% of the core clock. --gpu-xbar-min sets the fabric voltage floor in whole mV.
+A lower floor only permits a lower voltage when the operating frequency allows it. The two settings can be used
+independently or together. They require a separate fabric rail and the corresponding writable driver controls.
+
+Supply one value for all selected GPUs or comma-separated values in --gpu-id order. A zero in a voltage or XBAR
+list skips that setting. --gpu-id 0 selects GPU 0. For example, --gpu-id 0,2 --gpu-xbar-ratio 0.6,0 selects both
+GPUs and requests the ratio only on GPU 0. SRB restores its manual voltage and XBAR changes on normal exit.
+These controls cannot be combined with --gpu-power-tuner or --gpu-power-tuner-value on the same GPU.
+
+Example for a compatible dual-rail GPU
+
+   --gpu-id 0 --gpu-cclock 2500 --gpu-mclock 810 --gpu-vddc 800 --gpu-xbar-ratio 0.6 --gpu-xbar-min 700
+
+Use settings tested on your own GPU. An unstable voltage or ratio can crash the GPU.
 
 Core voltage offset (NVIDIA on Linux/Windows; AMD RDNA on Linux):
 
