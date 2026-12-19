@@ -86,6 +86,7 @@ Cryptocurrency miner supporting AMD, NVIDIA and Intel GPUs, as well as CPU minin
 [0.85%]   [ C  -  -  - ]   yespowersugar
 [0.85%]   [ C  -  N  - ]   yespowertide
 [0.00%]   [ C  -  -  - ]   yespowerurx
+[2.00%]   [ -  A  N  I ]   z0
 ```
 
 ## DUAL MINEABLE ALGORITHMS
