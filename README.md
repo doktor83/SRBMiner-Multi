@@ -22,8 +22,6 @@ Cryptocurrency miner supporting AMD, NVIDIA and Intel GPUs, as well as CPU minin
 [1.00%]   [ -  A  N  I ]   autolykos2
 [1.00%]   [ -  A  N  I ]   blake3_decred
 [0.85%]   [ C  -  -  - ]   cpupower
-[0.85%]   [ C  A  N  I ]   cryptonight_gpu
-[0.85%]   [ C  A  N  - ]   cryptonight_turtle
 [0.85%]   [ C  A  -  - ]   curvehash
 [0.85%]   [ -  A  N  I ]   emberpow
 [0.65%]   [ -  A  N  I ]   etchash
@@ -35,7 +33,6 @@ Cryptocurrency miner supporting AMD, NVIDIA and Intel GPUs, as well as CPU minin
 [0.85%]   [ C  -  -  - ]   ghostrider
 [0.85%]   [ -  A  N  I ]   heavyhash
 [0.85%]   [ -  A  N  I ]   kawpow
-[0.85%]   [ C  A  N  - ]   lyra2v2_webchain
 [0.85%]   [ -  A  N  I ]   meowpow
 [0.85%]   [ C  -  -  - ]   mike
 [0.85%]   [ C  -  -  - ]   minotaurx
@@ -48,8 +45,6 @@ Cryptocurrency miner supporting AMD, NVIDIA and Intel GPUs, as well as CPU minin
 [0.85%]   [ -  A  N  I ]   progpow_zano
 [1.50%]   [ -  A  N  I ]   qhash
 [2.00%]   [ -  A  N  I ]   quantus
-[1.00%]   [ C  -  -  - ]   randomalpha
-[0.85%]   [ C  -  -  - ]   randomarq
 [0.85%]   [ C  -  -  - ]   randomc64
 [0.85%]   [ C  -  -  - ]   randomdrgx
 [0.85%]   [ C  -  -  - ]   randomepic
@@ -59,12 +54,9 @@ Cryptocurrency miner supporting AMD, NVIDIA and Intel GPUs, as well as CPU minin
 [0.85%]   [ C  -  -  - ]   randompcn
 [0.85%]   [ C  -  -  - ]   randomscash
 [0.85%]   [ C  -  -  - ]   randomscruple
-[0.85%]   [ C  -  -  - ]   randomsnap
-[0.85%]   [ C  -  -  - ]   randomvirel
 [0.85%]   [ C  -  -  - ]   randomx
 [0.85%]   [ C  -  -  - ]   randomx2
 [1.00%]   [ C  -  -  - ]   randomy
-[0.85%]   [ C  -  -  - ]   randomyada
 [0.85%]   [ C  -  -  - ]   randomzecnero
 [0.85%]   [ C  -  -  - ]   randomzqvx
 [1.00%]   [ C  -  -  - ]   rinhash
